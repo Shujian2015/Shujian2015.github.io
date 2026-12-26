@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four influential Bag of Tricks papers · Shujian Liu</title>
+<style>
+*{box-sizing:border-box}html{background:#faf9f4;color:#1a2925;scroll-padding:24px}body{width:min(1100px,89%);margin:auto;font:16px/1.6 Arial,sans-serif}a{color:inherit;text-decoration:none}a:hover,a:focus-visible{color:#007959;text-decoration:underline;text-underline-offset:5px}
+header,nav,footer,.links,.heading{display:flex;align-items:center;justify-content:space-between;gap:26px}header{height:84px;border-bottom:1px solid #ced4cb;font-size:14px}header>a{font:bold 24px Georgia;letter-spacing:-1px}i{color:#10745b}#about{display:grid;grid-template-columns:56% 44%;align-items:center;padding:68px 0 74px}
+small,time{font:12px/1.6 monospace;color:#12674f;letter-spacing:1.3px;text-transform:uppercase}small:before{content:"";display:inline-block;width:8px;height:8px;background:#16765d;border-radius:100%;margin-right:10px}
+h1,h2,h3{font:normal 42px/1.12 Georgia,serif;margin:0;letter-spacing:-1.4px}h1{font-size:clamp(64px,7.6vw,102px);letter-spacing:-.058em;margin:12px 0 22px}h1 span{font:italic .34em Georgia;color:#146c55;letter-spacing:-1px}
+p{color:#495952;margin:8px 0;max-width:60ch}#about p{font-size:19px;max-width:51ch}strong{color:#173f33}.links{justify-content:flex-start;flex-wrap:wrap;gap:12px 22px;margin-top:30px;font-size:15px}.links a,.heading a,footer a{color:#10624e;border-bottom:1px solid #96b6a8}.links a:after,.heading a:after{content:" ↗"}
+.portrait{width:100%;display:block;justify-self:center}section+section{border-top:1px solid #63736a;padding:39px 0 68px}.heading{margin-bottom:30px;font-size:14px}
+article{border-top:1px solid #d7dbd2;display:grid;grid-template-columns:19% 1fr auto;padding:24px 0;gap:14px}h3{font-size:25px;letter-spacing:-.45px;line-height:1.25}time{padding-top:6px;letter-spacing:.5px}article p{font-size:15px;margin-bottom:0;max-width:78ch}article>a{font-size:22px;color:#12674f}.portrait{overflow:hidden;position:relative}.portrait img{transform:scale(1.1875);transform-origin:left bottom}footer{border-top:1px solid;padding:30px 0 60px;font-size:14px}
+@media(max-width:760px){nav{gap:14px}header{font-size:13px;height:66px}#about{display:block;padding:46px 0 22px}#about p{font-size:17px}h1{font-size:14vw}.portrait{max-width:520px;margin:34px auto 12px}.links{gap:10px 11px;font-size:13px}article{grid-template-columns:1fr auto;gap:8px}time{grid-column:1/-1}h2{font-size:33px}h3{font-size:22px}.heading{align-items:start;flex-wrap:wrap;gap:12px}footer{flex-wrap:wrap;gap:10px}}
+#papers time{font:700 17px/1.35 Arial,sans-serif;letter-spacing:0;text-transform:none;padding-top:4px}
+#papers time.preprint{font-weight:400}
+.achievements{margin:12px 0 0;padding-left:20px;font-size:15px;color:#495952;max-width:78ch}.achievements li+li{margin-top:10px}
+
+.blog-index{padding:48px 0 72px}
+
+.post{max-width:755px;margin:48px auto 75px}.post h1{font-size:clamp(42px,6vw,68px)}.post h2{font-size:clamp(24px,3vw,31px);margin-bottom:8px}.post section{padding:24px 0;border-top:1px solid #ced4cb}.post>p{margin-bottom:28px}
+.post .tricks-title{color:#8a4538;font-family:Baskerville,Georgia,serif;font-style:italic;font-weight:600}.post .tricks-title:hover,.post .tricks-title:focus-visible{color:#8a4538;text-decoration:underline}
+.post blockquote{margin:24px 0;padding:4px 18px;border-left:3px solid #16765d}.post .talk{margin:24px 0 32px}.talk img{width:100%;height:auto}.talk figcaption{margin-top:8px;color:#12674f;font-size:14px}
+.post blockquote .quote-emphasis{color:inherit;text-decoration:underline;text-underline-offset:.15em}
+</style>
+<header><a href="index.html" aria-label="Shujian Liu">SL<i>.</i></a><nav><a href="index.html#papers">Publications</a><a href="index.html#experience">Experience</a><a href="blogs.html">Blogs</a></nav></header>
+<main class="post">
+<small>Shujian Liu</small>
+<h1>Why I named this site bagoftricks.ml</h1>
+<p>I named this site <strong>bagoftricks.ml</strong> after a remark from Łukasz Kaiser’s Maker Faire Rome 2020 talk on the Transformer. His point stuck with me: getting a model to work well takes a lot of practical decisions, from where to put dropout to how to decay the learning rate.</p>
+<blockquote cite="https://www.youtube.com/watch?v=Qk806Wc79Cg"><p>“and then you know deep learning is a is a trade right you need to do <strong class="quote-emphasis">all the tricks</strong> to make things work actually well so so you need to have dropouts in the right places you need to use the adam optimizer and maybe think a little bit about your learning rates and how to decay them… we use something called label smoothing…”</p></blockquote>
+<figure class="talk"><a href="https://www.youtube.com/watch?v=Qk806Wc79Cg"><img src="kaiser-maker-faire-2020.png" alt="Łukasz Kaiser presenting the Training and Decoding slide at Maker Faire Rome" width="2090" height="1392"></a><figcaption><a href="https://www.youtube.com/watch?v=Qk806Wc79Cg">Watch <cite>Attention is all you need. Attentional neural network models</cite> on YouTube ↗</a></figcaption></figure>
+
+<section><h2>Related reading</h2>
+<p><a href="bag-of-tricks.html"><u>“Bag of Tricks” papers</u></a> · <a href="ecommerce-embedding-search.html"><u>A short history of embedding search in e-commerce</u></a></p></section>
+</main><footer><a href="blogs.html">Back to Blogs</a></footer></html>
