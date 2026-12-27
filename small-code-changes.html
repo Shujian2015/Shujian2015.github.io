@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Seventeen papers with surprisingly small code changes · Shujian Liu</title>
+<title>Conference papers with surprisingly small code changes · Shujian Liu</title>
 <style>
 *{box-sizing:border-box}html{background:#faf9f4;color:#1a2925;scroll-padding:24px}body{width:min(1100px,89%);margin:auto;font:16px/1.6 Arial,sans-serif}a{color:inherit;text-decoration:none}a:hover,a:focus-visible{color:#007959;text-decoration:underline;text-underline-offset:5px}
 header,nav,footer,.links,.heading{display:flex;align-items:center;justify-content:space-between;gap:26px}header{height:84px;border-bottom:1px solid #ced4cb;font-size:14px}header>a{font:bold 24px Georgia;letter-spacing:-1px}i{color:#10745b}#about{display:grid;grid-template-columns:56% 44%;align-items:center;padding:68px 0 74px}
@@ -20,10 +20,12 @@ article{border-top:1px solid #d7dbd2;display:grid;grid-template-columns:19% 1fr 
 
 .post{max-width:755px;margin:48px auto 75px}.post h1{font-size:clamp(40px,6vw,68px)}.post h2{font-size:32px;margin:8px 0}.post section{padding:24px 0;border-top:1px solid #ced4cb}.post pre{overflow-x:auto;background:#eef2e9;padding:14px;border-radius:6px;font-size:14px}.post .intro{margin-bottom:26px}
 .paper-table{overflow-x:auto}.paper-table table{width:100%;border-collapse:collapse;font-size:14px}.paper-table th,.paper-table td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #ced4cb}.paper-table th{background:#eef2e9}.paper-table a{text-decoration:underline}
+.post .motivation{margin-top:28px;padding:18px 22px;border:1px solid #b9d0e7;border-left:4px solid #356b9d;border-radius:8px;background:#edf5ff}.post .motivation h2{color:#194a76;font-size:25px}.post .motivation pre{background:#dfeeff;margin-bottom:0}
+.cnn-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.cnn-comparison h3{font-size:19px}.cnn-comparison pre{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #7f9fbe}.cnn-comparison .code-before,.cnn-comparison .code-after{display:block}.cnn-comparison .code-before{background:#f5dfe0}.cnn-comparison .code-after{background:#d8eddf}@media(max-width:640px){.cnn-comparison{grid-template-columns:1fr}}
 </style>
 <header><a href="index.html" aria-label="Shujian Liu">SL<i>.</i></a><nav><a href="index.html#papers">Publications</a><a href="index.html#experience">Experience</a><a href="blogs.html">Blogs</a></nav></header>
 <main class="post"><small>Shujian Liu</small>
-<h1>Seventeen papers with surprisingly small code changes</h1>
+<h1>Conference papers with surprisingly small code changes</h1>
 <p class="intro">Some research ideas fit in a few lines once the training setup is in place. The hard part is finding the right edit and showing when it helps. These seventeen conference papers change something specific in an optimizer, model, training batch, or loss. The snippets isolate each idea so you can see what it would change in a baseline.</p>
 <section class="paper-overview"><h2>At a glance</h2>
 <p>Papers are sorted by the number of code lines shown below, with older papers first when tied. Blank lines and standalone comments are excluded.</p>
@@ -72,5 +74,31 @@ sq = (x - x.mean(dim=spatial, keepdim=True)).square()
 var = sq.sum(dim=spatial, keepdim=True) / (x.shape[2] * x.shape[3] - 1)
 gate = torch.sigmoid(0.5 + sq / (4 * (var + regularizer)))
 y = x * gate</code></pre></section>
+<aside class="motivation" aria-labelledby="motivation-title">
+<h2 id="motivation-title">💡 What inspired this post</h2>
+<p>I once showed a teammate a small change to a CNN for text classification. They had been using one convolution window size. I suggested using widths of 3, 4, and 5 tokens together so the model could learn patterns at all three lengths, following <a href="https://arxiv.org/abs/1408.5882"><u>Yoon Kim’s CNN paper</u></a>. That small change led to a big win in our A/B test. The classifier ran early in the query pipeline, and many downstream teams relied on its output. That gave the improvement an impact well beyond the classifier itself.</p>
+<p>Starting with one hard-coded convolution, the change touches three places in this simplified PyTorch example. The original window width is shown as <code>original_width</code>.</p>
+<div class="cnn-comparison">
+<div><h3>Before · one window</h3>
+<pre><code># In __init__
+<span class="code-before">self.conv = nn.Conv1d(embed_dim, channels, original_width)</span>
+<span class="code-before">self.head = nn.Linear(channels, num_classes)</span>
+
+# In forward
+<span class="code-before">features = self.conv(x).relu().amax(dim=-1)</span>
+return self.head(features)</code></pre></div>
+<div><h3>After · widths 3, 4, and 5</h3>
+<pre><code># In __init__
+<span class="code-after">self.convs = nn.ModuleList(
+    nn.Conv1d(embed_dim, channels, k) for k in (3, 4, 5)
+)</span>
+<span class="code-after">self.head = nn.Linear(3 * channels, num_classes)</span>
+
+# In forward
+<span class="code-after">pooled = [conv(x).relu().amax(dim=-1) for conv in self.convs]
+features = torch.cat(pooled, dim=1)</span>
+return self.head(features)</code></pre></div>
+</div>
+</aside>
 </main>
 <footer><a href="blogs.html">Back to Blogs</a><span>Find the full blog at <a href="http://bagoftricks.ml/">bagoftricks.ml</a>.</span></footer></html>
